@@ -1,0 +1,13 @@
+Source: archive-files
+Section: python
+Priority: optional
+Maintainer: Jan <jan.gietzel@gmail.com>
+Build-Depends: debhelper-compat (= 13), dh-python, python3 (>= 3.10)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+
+Package: archive-files
+Architecture: all
+Depends: python3 (>= 3.10), ${misc:Depends}
+Description: A CLI tool for archiving files
+ A CLI tool for archiving files.

@@ -1,0 +1,26 @@
+version: "3.8"
+
+services:
+  dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    volumes:
+      - .:/app
+    working_dir: /app
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: >
+      bash -c "ALLOW_USER_CREATION=1 pytest --cov=archive_files -vv tests"
+
+  debian_build:
+    build:
+      context: .
+      dockerfile: Dockerfile.debian_build
+    volumes:
+      - ./dist:/src/dist
+    working_dir: /src

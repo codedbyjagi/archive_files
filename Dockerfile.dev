@@ -1,0 +1,34 @@
+# syntax=docker/dockerfile:1.4
+FROM python:3.10-slim
+
+# Optional build args to avoid permission issues when mounting from host
+ARG UID=1000
+ARG GID=1000
+
+# Install system tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    sudo
+
+# Create a non-root user with matching UID/GID
+RUN addgroup --gid $GID devgroup && \
+    adduser --disabled-password --gecos "" --uid $UID --gid $GID devuser && \
+    adduser devuser sudo
+
+# ⚠️ Disable sudo password prompts (for testing convenience, NO PRODUCTION ⚠️⚠️)
+RUN echo 'ALL ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/nopass && chmod 0440 /etc/sudoers.d/nopass
+
+# Install uv
+COPY --chown=devuser:devgroup --from=ghcr.io/astral-sh/uv@sha256:2381d6aa60c326b71fd40023f921a0a3b8f91b14d5db6b90402e65a635053709 /uv /uvx /bin/
+
+# Use non-root user from now on
+WORKDIR /app
+
+# Pre-copy lock files for better build caching
+COPY --chown=devuser:devgroup pyproject.toml uv.lock README.md /app/
+
+# Install dependencies using uv (in system site-packages for easier shell use)
+RUN mkdir "archive_files" && uv pip install --system .[dev]
+
+# Let docker-compose override this
+USER devuser
+CMD [ "bash" ]

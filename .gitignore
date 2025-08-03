@@ -1,0 +1,15 @@
+local_data/
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# tools
+.env
+.coverage
+.venv/
+.pre-commit-cache/
