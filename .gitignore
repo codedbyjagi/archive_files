@@ -7,5 +7,6 @@ wheels/
 *.egg-info
 
 # tools
-.venv
+.env
+.venv/
 .pre-commit-cache/
