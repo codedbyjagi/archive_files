@@ -10,5 +10,6 @@ wheels/
 
 # tools
 .env
+.coverage
 .venv/
 .pre-commit-cache/
