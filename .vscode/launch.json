@@ -1,0 +1,22 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python Debugger: Module",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "archive_files.app",
+            "args": [
+                "docker",
+                "--verbose",
+                "--demo",
+                "--dry-run",
+                "--dest", "logs/dest",
+                "--exclude", "/proc", "/sys", "/dev",
+            ]
+        }
+    ]
+}
