@@ -15,7 +15,7 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
     command: >
-      bash -c "ALLOW_USER_CREATION=1 pytest tests"
+      bash -c "ALLOW_USER_CREATION=1 pytest --cov=archive_files -vv tests"
 
   debian_build:
     build:
