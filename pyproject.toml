@@ -24,6 +24,9 @@ exclude = [".venv", "tests/data"]
 
 [tool.ruff.lint]
 select = ["F", "E", "W", "I", "B", "C90"]
+ignore = [
+    "COM812",  # handled by formatter
+]
 fixable = ["ALL"]
 unfixable = []
 
