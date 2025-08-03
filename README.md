@@ -36,6 +36,14 @@ uv run pre-commit install
 docker compose -f docker-compose.dev.yml up --build 
 ```
 
+### Deploy as Debian package
+
+```bash
+docker compose -f docker-compose.dev.yml up --build debian_build
+```
+
+The deb package will be build to `./dist`
+
 ## License
 
 This project is licensed under the MIT License.

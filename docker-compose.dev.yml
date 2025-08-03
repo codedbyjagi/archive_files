@@ -17,3 +17,11 @@ services:
     command: >
       bash -c "
       pytest tests"
+
+  debian_build:
+    build:
+      context: .
+      dockerfile: Dockerfile.debian_build
+    volumes:
+      - ./dist:/src/dist
+    working_dir: /src
