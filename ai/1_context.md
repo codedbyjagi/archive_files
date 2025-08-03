@@ -41,6 +41,7 @@ A modular, secure, and testable Python-based CLI utility that moves files belong
 
 | Feature | Description |
 |--------|-------------|
+| **Core in Rust** | File scanners might be implemented in RustLang |
 | **Configuration file support** | Load config from `.toml` or `.yaml` (e.g., archive dir, exclusions) |
 | **JSON logging format** | Optional structured logs for integration with log aggregation systems |
 | **Verbose CLI mode** | Optional verbose mode for live, detailed output |
