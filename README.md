@@ -30,6 +30,12 @@ uv pip install -e ".[dev]"
 uv run pre-commit install
 ```
 
+or simply
+
+```bash
+./bootstrap_dev.sh
+```
+
 ### Running Tests
 
 ```bash
